@@ -1,0 +1,33 @@
+--- a/runtime/tools/analyze.py
++++ b/runtime/tools/analyze.py
+@@ -229,7 +229,8 @@
+     # Function-pointer tables in read-only/data sections (callbacks reached via jalr, vtables,
+     # switch jump tables). With stripped section names, scan every allocated non-executable
+     # PROGBITS section instead.
+-    data_secs = [elf.sec(nm) for nm in (".rodata", ".data", ".sdata")]
++    # Ys Seven keeps its names but has tables in .rodata.0001 .. .data.0001 as well: always scan all.
++    data_secs = []
+     if not any(data_secs):
+         data_secs = [s for s in elf.sections
+                      if s["typ"] == 1 and s["size"] and s["addr"] and not (s["flags"] & 4)
+@@ -329,7 +330,7 @@
+ 
+     def kind(a):
+         if stub and stub["addr"] <= a < stub["addr"] + stub["size"]:
+-            return "import_stub"
++            return "function"   # codegen drops any other kind; it recognises stubs itself
+         return "function"
+ 
+     return {
+--- a/runtime/tools/codegen.py
++++ b/runtime/tools/codegen.py
+@@ -368,7 +368,8 @@
+     if op == 0x36 or op == 0x3e:
+         vt = ((w >> 16) & 0x1F) | ((w & 1) << 5)
+         idx = vreg_indices(vt, 4)
+-        base = f"({R(rs(w))} + {simm(w)})"
++        # the low two bits are a register bit and a cache hint, not part of the offset (matrices were written 1 or 2 bytes off)
++        base = f"({R(rs(w))} + {simm(w & ~3)})"
+         if op == 0x36:  # lv.q
+             parts = " ".join(f"s->vi[{idx[i]}] = MEM_R32(_a + {i*4});" for i in range(4))
+             return f"{{ uint32_t _a = {base}; {parts} }}", None, 0

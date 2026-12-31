@@ -1,0 +1,27 @@
+Ys Seven on the MiSTer: what is in this package, and its terms
+==============================================================
+This package holds no part of the game. The program is made on your PC from your own ISO, for your own use. Do not pass on
+the finished ys7, data/image.bin or anything from COPY TO SD CARD and work: they contain the game's code.
+
+Part                                      Origin                                                    Terms
+files/rt/*.o (the port's runtime)       The 3rd Birthday Recomp and its toolkit, changed for      GPL 2 or later, here together with
+                                          the MiSTer; parts of it come from PPSSPP; new parts:      GPL 3 / LGPL 3 parts: GPL 3
+                                          graphics, sound and input for the MiSTer
+  p_savecrypt.o, kirk_*.o in it           PPSSPP and libkirk (encrypted saves)                      GPL 2 or later / GPL 3 (libkirk)
+  at3_*.o in it                           FFmpeg's ATRAC decoders, as changed by PPSSPP             LGPL 2.1 or later
+files/gen (the translator)              The 3rd Birthday Recomp; optimiser and changes: this port GPL 2 or later
+files/gen/eboot.py                        PPSSPP and libkirk, from the recomp's third_party folder  GPL 2 or later / GPL 3 (libkirk)
+data/font, data/vfpu                      PPSSPP's replacement fonts and VFPU tables                as PPSSPP: GPL 2 or later
+core/PinedraSDK.rbf                            Pinedra GPU                                               GPL 3 (Intel's blocks: Intel's terms)
+files/lnk/libavcodec.a, libavutil.a     FFmpeg 7.1.1, only its H.264 decoder, no GPL parts        LGPL 2.1 or later
+files/inc/clang                           LLVM 20.1.8, unchanged headers                            Apache 2.0 with LLVM exceptions
+tools (downloaded on your PC)             Zig 0.15.2 and python-build-standalone, unchanged         their own terms, in their folders
+files/lnk (rest), inc/libc              glibc and GCC runtime of Debian 11                        LGPL 2.1 or later; GPL 3 with the
+                                                                                                    GCC runtime library exception
+Source code: https://github.com/lucasborin9/ys7-mister-port holds the port's own source and the scripts that build this
+package; build/fetch.sh there names the exact versions of the recomp (github.com/BasedYuki/the-3rd-birthday-recomp), Pinedra
+(github.com/catallo/pinedra-gpu, core v1.6.3) and FFmpeg 7.1.1 (ffmpeg.org). glibc 2.31 and GCC 10.2.1 are Debian 11's packages; their
+source is at archive.debian.org and snapshot.debian.org. The .o files can be linked again with a changed FFmpeg or glibc:
+files/recipe.json holds the command.
+Whoever passes this package on has to offer the same sources.
+The full texts are beside this file.

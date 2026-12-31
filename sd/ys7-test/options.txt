@@ -1,0 +1,29 @@
+# Ys Seven options. Change the word after "=" and save. They count from the next start.
+
+# The picture on a 4:3 screen:
+#   original   the PSP's own shape (16:9), with bars above and below
+#   full       fills the screen: the 3D view shows more above and below, text and portraits keep their shape. Title and menus are stretched, films have bars
+picture = original
+
+# The controller. Left of the "=": the MiSTer button by its place (a right, b below, x above, y left).
+# Right of it, one or more with + between them:
+#   none select start up right down left l r triangle circle cross square move_up move_down move_left move_right
+# A shoulder skill, for example:  l2 = r+cross
+a = circle
+b = cross
+x = triangle
+y = square
+l = l
+r = r
+l2 = l
+r2 = r
+l3 = none
+r3 = none
+select = select
+start = start
+# how far from the middle a stick has to go before it counts (of 127)
+deadzone = 16
+# the right stick: off, or dpad (it then walks, like the d-pad)
+right_stick = off
+# 1: a keyboard works too: W A S D walk, K or space cross, L circle, I triangle, J square, Q E l r, Enter start, Backspace select
+keyboard = 1

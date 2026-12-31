@@ -1,0 +1,31 @@
+# Never commit the game or anything made from it
+iso/
+saves/
+ppsspp/
+sd-test/
+work/
+*.iso
+*.ISO
+*.cso
+*.elf
+*.bin
+*.o
+*.a
+recomp_*
+play-saves/
+COPY TO SD CARD/
+# Build output, logs, caches
+dist/
+*.zip
+*.rbf
+*.log
+*.csv
+*.png
+__pycache__/
+*.pyc
+logs-history/
+# Working notes, kept local
+/CLAUDE.md
+/CLAUDE.local.md
+/docs/kickstart-prompt.md
+*.mp4

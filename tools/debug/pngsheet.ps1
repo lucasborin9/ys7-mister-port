@@ -1,0 +1,2 @@
+param($Dir,$Out); Add-Type -AssemblyName System.Drawing; $f=Get-ChildItem $Dir -Filter *.png | Sort-Object LastWriteTime; $c=4; $r=[Math]::Ceiling($f.Count/$c); $b=New-Object Drawing.Bitmap (480*$c),([int](272*$r)); $g=[Drawing.Graphics]::FromImage($b); $i=0
+foreach($x in $f){$m=[Drawing.Image]::FromFile($x.FullName); $g.DrawImage($m,480*($i%$c),272*[Math]::Floor($i/$c),480,272); $m.Dispose(); $i++}; $b.Save($Out); ($f|%{$_.BaseName}) -join ' '

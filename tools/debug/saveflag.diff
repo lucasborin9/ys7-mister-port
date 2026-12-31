@@ -1,0 +1,11 @@
+--- a/src/savecrypt.c
++++ b/src/savecrypt.c
+@@ -53,6 +53,8 @@
+         if (mac(modes[i], d, (int)n, k, got) || memcmp(got, want, 16)) continue; uint8_t iv[16]; memcpy(iv, d, 16);
+         if (cipher(modes[i], iv, d + 16, (int)n - 16, k)) return -1; memmove(d, d + 16, (size_t)n - 16); fprintf(stderr, "save: %s decrypted, checksum right (method %d%s)\n", name, modes[i], nokey ? ", no key" : ""); 
+             { const char *m = getenv("YS7_SAVEMAP"); float x[4] = { 0, 0, 0, 1 }; const int np = m && strlen(m) >= 7 ? sscanf(m + 7, ":%f,%f,%f", x, x + 1, x + 2) : -1; if (np >= 0) for (long i = 0; i + 40 < n; i++) if (!memcmp(d + i, "map/mp_", 7) && d[i + 11] == '/') { memcpy(d + i + 4, m, 7); memcpy(d + i + 12, m, 7); if (np == 3 && i >= 0x67f4) for (int k = 0; k < 3; k++) memcpy(d + i - 0x67f4 + 0x1054 + 16 * k, x, 16); }
++              /* YS7_SAVEFLAG=<flag hex>:<value>,...: story flags (32-bit words from 0x1214 of the save, names in the disc's inc/flag.h), first copy and second */
++              if (m) { const char *q = getenv("YS7_SAVEFLAG"); while (q && *q) { unsigned k; int v, l = 0; if (sscanf(q, "%x:%d%n", &k, &v, &l) != 2) break; for (long b = 0x1214; b <= 0x7ed4; b += 0x7ed4 - 0x1214) if (b + 4 * (long)k + 4 < n) memcpy(d + b + 4 * k, &v, 4); q += l; if (*q == ',') q++; } }
+               if (m) { const long e = n - 24; uint32_t t = 0, u = 0, w; for (long i = 0; i < e; i += 4) { memcpy(&w, d + i, 4); t += w; u += ~w; } memcpy(d + e, &t, 4); memcpy(d + e + 4, &u, 4); } }     /* the game's own checksum: sum of all words, sum of their inverses */
+                 /* YS7_SAVEMAP=mp_1101:<x>,<y>,<z>: a test starts in this map, at this place */
+             { const char *o = getenv("YS7_SAVEOUT"); FILE *q = o ? fopen(o, "wb") : NULL; if (q) { fwrite(d, 1, (size_t)n - 16, q); fclose(q); } } return n - 16; }     /* YS7_SAVEOUT=<file>: the plain save, for tests */
